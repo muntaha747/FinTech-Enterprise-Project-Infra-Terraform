@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400" width="1400" height="400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>FinTech Dev Platform Day · 28 Nov 2026</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#05070f"/>
+    <stop offset="0.55" stop-color="#0d1330"/>
+    <stop offset="1" stop-color="#1b0d33"/>
+  </linearGradient>
+  <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#22d3ee"><animate attributeName="stop-color" values="#22d3ee;#a78bfa;#f472b6;#facc15;#22d3ee" dur="8s" repeatCount="indefinite"/></stop>
+    <stop offset="0.5" stop-color="#a78bfa"><animate attributeName="stop-color" values="#a78bfa;#f472b6;#facc15;#34d399;#a78bfa" dur="8s" repeatCount="indefinite"/></stop>
+    <stop offset="1" stop-color="#f472b6"><animate attributeName="stop-color" values="#f472b6;#facc15;#34d399;#22d3ee;#f472b6" dur="8s" repeatCount="indefinite"/></stop>
+  </linearGradient>
+  <radialGradient id="orbC"><stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+  <radialGradient id="orbP"><stop offset="0" stop-color="#f472b6" stop-opacity=".5"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+  <radialGradient id="orbV"><stop offset="0" stop-color="#a78bfa" stop-opacity=".5"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <style>
+    .flow{fill:none;stroke-width:3;stroke-dasharray:10 8;animation:dash 1.2s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-18}}
+    .chip{animation:pulse 3s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.82}50%{opacity:1}}
+    .ct{fill:#05070f;font-size:13px;font-weight:800}
+    .sub{fill:#c9d4e5;font-size:19px}
+    .tag{fill:#8b9bb4;font-size:13px;letter-spacing:2px}
+  </style>
+</defs>
+<rect width="1400" height="400" rx="22" fill="url(#bg)"/>
+
+<!-- floating orbs -->
+<circle cx="160" cy="90" r="120" fill="url(#orbC)"><animate attributeName="cy" values="90;120;90" dur="7s" repeatCount="indefinite"/></circle>
+<circle cx="1250" cy="110" r="140" fill="url(#orbP)"><animate attributeName="cy" values="110;70;110" dur="9s" repeatCount="indefinite"/></circle>
+<circle cx="760" cy="330" r="150" fill="url(#orbV)"><animate attributeName="cx" values="760;640;760" dur="11s" repeatCount="indefinite"/></circle>
+
+<!-- twinkling stars -->
+<g fill="#ffffff">
+  <circle cx="300" cy="40" r="1.6"><animate attributeName="opacity" values="0;1;0" dur="2.4s" repeatCount="indefinite"/></circle>
+  <circle cx="520" cy="70" r="1.3"><animate attributeName="opacity" values="1;0;1" dur="3.1s" repeatCount="indefinite"/></circle>
+  <circle cx="980" cy="45" r="1.8"><animate attributeName="opacity" values="0;1;0" dur="2.8s" repeatCount="indefinite"/></circle>
+  <circle cx="1120" cy="200" r="1.4"><animate attributeName="opacity" values="1;0;1" dur="2.2s" repeatCount="indefinite"/></circle>
+  <circle cx="90" cy="230" r="1.5"><animate attributeName="opacity" values="0;1;0" dur="3.5s" repeatCount="indefinite"/></circle>
+  <circle cx="1330" cy="300" r="1.3"><animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/></circle>
+</g>
+
+<text x="700" y="62" text-anchor="middle" class="tag">DAILY ENGINEERING LOG · SATURDAY 28 NOVEMBER 2026</text>
+<text x="700" y="128" text-anchor="middle" font-size="54" font-weight="900" fill="url(#title)" filter="url(#glow)">FinTech Dev Platform Day</text>
+<text x="700" y="170" text-anchor="middle" class="sub">Terraform built 8 stacks · 11 platform tools on EKS · fixed, tuned, explored, then destroyed cleanly</text>
+
+<!-- stack pipeline -->
+<path id="track" class="flow" stroke="#22d3ee" d="M95,262 H1305"/>
+<circle r="9" fill="#facc15" filter="url(#glow)"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#track"/></animateMotion></circle>
+
+<g class="chip">
+  <rect x="40"   y="238" width="118" height="48" rx="24" fill="#22d3ee"/><text x="99"   y="267" text-anchor="middle" class="ct">1 · IAM</text>
+  <rect x="200"  y="238" width="118" height="48" rx="24" fill="#a78bfa"/><text x="259"  y="267" text-anchor="middle" class="ct">2 · KMS</text>
+  <rect x="360"  y="238" width="118" height="48" rx="24" fill="#f472b6"/><text x="419"  y="267" text-anchor="middle" class="ct">3 · S3</text>
+  <rect x="520"  y="238" width="140" height="48" rx="24" fill="#fb923c"/><text x="590"  y="267" text-anchor="middle" class="ct">4 · Networking</text>
+  <rect x="702"  y="238" width="118" height="48" rx="24" fill="#34d399"/><text x="761"  y="267" text-anchor="middle" class="ct">5 · EKS</text>
+  <rect x="862"  y="238" width="118" height="48" rx="24" fill="#facc15"/><text x="921"  y="267" text-anchor="middle" class="ct">6 · Vault</text>
+  <rect x="1022" y="238" width="118" height="48" rx="24" fill="#60a5fa"/><text x="1081" y="267" text-anchor="middle" class="ct">7 · Kafka</text>
+  <rect x="1182" y="238" width="178" height="48" rx="24" fill="#f87171"/><text x="1271" y="267" text-anchor="middle" class="ct">8 · Platform-Addons</text>
+</g>
+
+<text x="700" y="340" text-anchor="middle" fill="#e6edf3" font-size="17" font-weight="700">TODAY → Terraform Helm provider    ·    NEXT → Helm charts repo + Argo CD (GitOps)</text>
+<text x="700" y="368" text-anchor="middle" fill="#8b9bb4" font-size="13">AWS us-east-1 · EKS 1.36 · GitHub Actions + OIDC · account 503676493911</text>
+</svg>

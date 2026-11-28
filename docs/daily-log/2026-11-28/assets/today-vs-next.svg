@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" width="1400" height="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Platform tools · today with the Terraform Helm provider, next time with a Helm repo and Argo CD</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05070f"/><stop offset="1" stop-color="#170d2e"/></linearGradient>
+  <linearGradient id="vs" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fb923c"><animate attributeName="stop-color" values="#fb923c;#f472b6;#fb923c" dur="4s" repeatCount="indefinite"/></stop>
+    <stop offset="1" stop-color="#34d399"><animate attributeName="stop-color" values="#34d399;#22d3ee;#34d399" dur="4s" repeatCount="indefinite"/></stop>
+  </linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <style>
+    .flow{fill:none;stroke-width:3;stroke-dasharray:9 7;animation:dash 1s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-16}}
+    .t{fill:#eef3f8;font-size:16px;font-weight:800}
+    .s{fill:#b7c3d6;font-size:12.5px}
+    .h{font-size:24px;font-weight:900}
+    .spin{transform-origin:1050px 330px;animation:spin 6s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</defs>
+<rect width="1400" height="600" rx="20" fill="url(#bg)"/>
+<text x="700" y="50" text-anchor="middle" class="h" fill="url(#vs)" filter="url(#glow)">Platform tools: TODAY vs NEXT TIME</text>
+<line x1="700" y1="80" x2="700" y2="570" stroke="#2b3550" stroke-width="2" stroke-dasharray="6 6"/>
+
+<!-- LEFT: today -->
+<text x="350" y="100" text-anchor="middle" class="t" fill="#fb923c" style="fill:#fb923c">🟠 TODAY · Terraform Helm provider</text>
+<rect x="90" y="125" width="520" height="80" rx="14" fill="#3a2508" stroke="#fb923c" stroke-width="2.5"/>
+<text x="350" y="160" text-anchor="middle" class="t">Platform-Addons stack (Terraform)</text>
+<text x="350" y="183" text-anchor="middle" class="s">11 × helm_release · versions in chart_versions (tfvars)</text>
+<path class="flow" stroke="#fb923c" d="M350,205 V265"/>
+<rect x="90" y="265" width="520" height="70" rx="14" fill="#2a1145" stroke="#a78bfa" stroke-width="2.5"/>
+<text x="350" y="297" text-anchor="middle" class="t">GitHub Actions · workflow 4</text>
+<text x="350" y="319" text-anchor="middle" class="s">terraform apply runs helm install / upgrade</text>
+<path class="flow" stroke="#a78bfa" d="M350,335 V395"/>
+<rect x="90" y="395" width="520" height="80" rx="14" fill="#0d3326" stroke="#34d399" stroke-width="2.5"/>
+<text x="350" y="430" text-anchor="middle" class="t">EKS · namespace platform-tools</text>
+<text x="350" y="453" text-anchor="middle" class="s">Prometheus · Grafana · Loki · Alloy · Fluent Bit · Argo CD · Rollouts · Falco · Kyverno · Velero · VSO · KEDA</text>
+<text x="350" y="515" text-anchor="middle" class="s">✔ one tool for everything · ✖ any tool change re-runs the whole infra pipeline</text>
+<text x="350" y="538" text-anchor="middle" class="s">✖ no self-healing if someone edits the cluster by hand</text>
+
+<!-- RIGHT: next -->
+<text x="1050" y="100" text-anchor="middle" class="t" style="fill:#34d399">🟢 NEXT · Helm charts repo + Argo CD</text>
+<rect x="790" y="125" width="520" height="80" rx="14" fill="#0b2545" stroke="#58a6ff" stroke-width="2.5"/>
+<text x="1050" y="160" text-anchor="middle" class="t">Git repo: platform Helm charts + values</text>
+<text x="1050" y="183" text-anchor="middle" class="s">App of Apps · one Application per tool · sync waves</text>
+<path class="flow" stroke="#58a6ff" d="M1050,205 V280"/>
+<g class="spin"><circle cx="1050" cy="330" r="46" fill="none" stroke="#f472b6" stroke-width="4" stroke-dasharray="40 18"/></g>
+<circle cx="1050" cy="330" r="34" fill="#3b1030" stroke="#f472b6" stroke-width="2"/>
+<text x="1050" y="336" text-anchor="middle" class="t" font-size="14">Argo CD</text>
+<text x="1160" y="320" class="s">watches git</text><text x="1160" y="340" class="s">auto-sync + self-heal</text>
+<path class="flow" stroke="#f472b6" d="M1050,376 V395"/>
+<rect x="790" y="395" width="520" height="80" rx="14" fill="#0d3326" stroke="#34d399" stroke-width="2.5"/>
+<text x="1050" y="430" text-anchor="middle" class="t">EKS · same tools, owned by GitOps</text>
+<text x="1050" y="453" text-anchor="middle" class="s">Terraform keeps: VPCs · EKS · IRSA roles · S3 · KMS · Argo CD bootstrap</text>
+<text x="1050" y="515" text-anchor="middle" class="s">✔ drift is fixed automatically · ✔ tool upgrades are a PR, not an infra run</text>
+<text x="1050" y="538" text-anchor="middle" class="s">⚠ delete Argo CD Applications before running the destroy workflow</text>
+
+<circle r="7" fill="#facc15" filter="url(#glow)"><animateMotion dur="3s" repeatCount="indefinite" path="M1050,205 V395"/></circle>
+<circle r="7" fill="#facc15" filter="url(#glow)"><animateMotion dur="3s" repeatCount="indefinite" path="M350,205 V395"/></circle>
+</svg>
