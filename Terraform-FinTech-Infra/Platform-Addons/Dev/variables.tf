@@ -53,11 +53,6 @@ variable "velero_bucket_name" {
   type        = string
 }
 
-variable "s3_kms_key_arn" {
-  description = "KMS key that encrypts the Loki and Velero buckets"
-  type        = string
-}
-
 ############################ Versions ############################
 variable "chart_versions" {
   description = "Helm chart version of each tool"
