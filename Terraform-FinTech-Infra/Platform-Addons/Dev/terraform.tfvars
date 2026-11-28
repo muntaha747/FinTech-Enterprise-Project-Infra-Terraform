@@ -29,6 +29,7 @@ chart_versions = {
   velero                 = "12.2.5"
   vault_secrets_operator = "2.0.0"
   keda                   = "2.21.1"
+  kyverno                = "3.10.0"
 }
 velero_aws_plugin_version = "v1.14.4" # must match Velero 1.18 (chart 12.2.5)
 

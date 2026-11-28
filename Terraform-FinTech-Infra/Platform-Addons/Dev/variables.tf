@@ -67,6 +67,7 @@ variable "chart_versions" {
     velero                 = string
     vault_secrets_operator = string
     keda                   = string
+    kyverno                = string
   })
 }
 
