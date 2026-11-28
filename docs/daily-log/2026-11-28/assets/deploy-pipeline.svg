@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Workflow 4 · FinTech Infra Deploy · one runner, eight stacks in order</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#141a33"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <style>
+    .flow{fill:none;stroke-width:3;stroke-dasharray:9 7;animation:dash 1s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-16}}
+    .box{stroke-width:2.5}
+    .t{fill:#eef3f8;font-size:15px;font-weight:800}
+    .s{fill:#aab8cb;font-size:12px}
+    .h{fill:#eef3f8;font-size:22px;font-weight:800}
+    .pulse{animation:pulse 2.4s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.65}50%{opacity:1}}
+  </style>
+</defs>
+<rect width="1400" height="560" rx="20" fill="url(#bg)"/>
+<text x="40" y="48" class="h">🚀 Workflow 4 · FinTech Infra – Deploy</text>
+<text x="40" y="74" class="s" font-size="13">push to dev (Terraform paths only) → OIDC login → quality gates → 8 stacks, strictly one after another → health check</text>
+
+<!-- row 1: trigger and gates -->
+<g>
+  <rect class="box" x="40"  y="105" width="230" height="86" rx="14" fill="#0b2545" stroke="#58a6ff"/>
+  <text x="155" y="140" text-anchor="middle" class="t">📦 git push → dev</text><text x="155" y="164" text-anchor="middle" class="s">paths filter: Terraform only</text>
+  <rect class="box" x="320" y="105" width="230" height="86" rx="14" fill="#2a1145" stroke="#a78bfa"/>
+  <text x="435" y="140" text-anchor="middle" class="t">🔐 GitHub OIDC</text><text x="435" y="164" text-anchor="middle" class="s">assume role · no stored keys</text>
+  <rect class="box" x="600" y="105" width="230" height="86" rx="14" fill="#3b1030" stroke="#f472b6"/>
+  <text x="715" y="140" text-anchor="middle" class="t">🧹 terraform fmt</text><text x="715" y="164" text-anchor="middle" class="s">-check -recursive</text>
+  <rect class="box" x="880" y="105" width="230" height="86" rx="14" fill="#3a2508" stroke="#fb923c"/>
+  <text x="995" y="140" text-anchor="middle" class="t">🛡️ Checkov 3.4.3</text><text x="995" y="164" text-anchor="middle" class="s">security scan (soft-fail for now)</text>
+  <rect class="box" x="1160" y="105" width="200" height="86" rx="14" fill="#0d3326" stroke="#34d399"/>
+  <text x="1260" y="140" text-anchor="middle" class="t">⚙️ per stack</text><text x="1260" y="164" text-anchor="middle" class="s">init → validate → plan → apply</text>
+</g>
+<path class="flow" stroke="#58a6ff" d="M270,148 H320"/>
+<path class="flow" stroke="#a78bfa" d="M550,148 H600"/>
+<path class="flow" stroke="#f472b6" d="M830,148 H880"/>
+<path class="flow" stroke="#fb923c" d="M1110,148 H1160"/>
+
+<!-- snake track through 8 stacks -->
+<path id="snake" class="flow" stroke="#22d3ee" d="M1260,191 V240 H110 V300 M110,300 V320 H1290 V420 H110 V470"/>
+<path id="ride" fill="none" stroke="none" d="M1260,191 V240 H110 V320 H1290 V420 H110 V470"/>
+<circle r="9" fill="#facc15" filter="url(#glow)"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#ride"/></animateMotion></circle>
+
+<g class="pulse">
+  <rect class="box" x="60"   y="290" width="250" height="60" rx="30" fill="#082f3a" stroke="#22d3ee"/><text x="185"  y="326" text-anchor="middle" class="t">1/8 IAM (global)</text>
+  <rect class="box" x="380"  y="290" width="250" height="60" rx="30" fill="#2a1145" stroke="#a78bfa"/><text x="505"  y="326" text-anchor="middle" class="t">2/8 KMS (dev)</text>
+  <rect class="box" x="700"  y="290" width="250" height="60" rx="30" fill="#3b1030" stroke="#f472b6"/><text x="825"  y="326" text-anchor="middle" class="t">3/8 S3 (global)</text>
+  <rect class="box" x="1020" y="290" width="320" height="60" rx="30" fill="#3a2508" stroke="#fb923c"/><text x="1180" y="326" text-anchor="middle" class="t">4/8 Networking (4 VPCs + TGW)</text>
+
+  <rect class="box" x="1020" y="390" width="320" height="60" rx="30" fill="#0d3326" stroke="#34d399"/><text x="1180" y="426" text-anchor="middle" class="t">5/8 EKS 1.36 (m6a.2xlarge)</text>
+  <rect class="box" x="700"  y="390" width="250" height="60" rx="30" fill="#3a3208" stroke="#facc15"/><text x="825"  y="426" text-anchor="middle" class="t">6/8 Vault (EC2 + SSM)</text>
+  <rect class="box" x="380"  y="390" width="250" height="60" rx="30" fill="#0b2545" stroke="#60a5fa"/><text x="505"  y="426" text-anchor="middle" class="t">7/8 Kafka (MSK Serverless)</text>
+  <rect class="box" x="60"   y="390" width="250" height="60" rx="30" fill="#3d0f14" stroke="#f87171"/><text x="185"  y="426" text-anchor="middle" class="t">8/8 Platform-Addons</text>
+</g>
+
+<rect class="box" x="60" y="478" width="1280" height="56" rx="14" fill="#0d3326" stroke="#34d399"/>
+<text x="700" y="512" text-anchor="middle" class="t">✅ Verify: aws eks update-kubeconfig → kubectl get nodes · kubectl get pods -A   (4 green runs today: 13:39 · 15:17 · 15:29 · 15:34 UTC)</text>
+</svg>
