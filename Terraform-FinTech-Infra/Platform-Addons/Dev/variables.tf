@@ -86,3 +86,9 @@ variable "prometheus_disk_size" {
   description = "Prometheus disk size"
   type        = string
 }
+
+variable "enable_kyverno" {
+  description = "Install the Kyverno policy engine"
+  type        = bool
+  default     = false
+}

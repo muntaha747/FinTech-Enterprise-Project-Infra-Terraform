@@ -36,3 +36,4 @@ velero_aws_plugin_version = "v1.14.4" # must match Velero 1.18 (chart 12.2.5)
 ############################ Settings ############################
 prometheus_retention = "15d"
 prometheus_disk_size = "50Gi"
+enable_kyverno       = true # Kyverno policy engine: Dev only

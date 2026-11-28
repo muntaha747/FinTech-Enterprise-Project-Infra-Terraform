@@ -1,6 +1,15 @@
 # kyverno.tf: Kyverno policy engine. Blocks or fixes Kubernetes objects that break our rules.
+# Installed only when enable_kyverno = true (Dev for now).
+
+# The release was first created without count; this keeps it instead of reinstalling it.
+moved {
+  from = helm_release.kyverno
+  to   = helm_release.kyverno[0]
+}
 
 resource "helm_release" "kyverno" {
+  count = var.enable_kyverno ? 1 : 0
+
   name       = "kyverno"
   repository = "https://kyverno.github.io/kyverno"
   chart      = "kyverno"

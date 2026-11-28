@@ -60,4 +60,5 @@ module "platform_addons" {
   prometheus_retention = var.prometheus_retention
   prometheus_disk_size = var.prometheus_disk_size
   vault_address        = local.vault_address
+  enable_kyverno       = var.enable_kyverno
 }

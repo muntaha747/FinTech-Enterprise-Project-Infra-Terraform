@@ -70,7 +70,7 @@ variable "chart_versions" {
     velero                 = string
     vault_secrets_operator = string
     keda                   = string
-    kyverno                = string
+    kyverno                = optional(string) # only needed when enable_kyverno = true
   })
 }
 
@@ -95,4 +95,10 @@ variable "prometheus_disk_size" {
 variable "vault_address" {
   description = "URL of the Vault server in the Ops VPC, e.g. http://10.40.11.10:8200"
   type        = string
+}
+
+variable "enable_kyverno" {
+  description = "Install the Kyverno policy engine (true only in the environments that want it)"
+  type        = bool
+  default     = false
 }
