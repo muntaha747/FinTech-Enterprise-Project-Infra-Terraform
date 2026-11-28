@@ -16,6 +16,10 @@ platform_bucket_names = [
   "fintech-dev-velero-bucket-503676493911", # Velero backups (Dev)
 ]
 
+# Dev only: lets terraform destroy delete the buckets even when they still hold objects.
+# Never set this to true for buckets with real or compliance data.
+force_destroy_buckets = true
+
 # Every bucket is encrypted with the Dev KMS key (read from the KMS stack's state)
 state_bucket  = "fintech-remote-backed-statefiles"
 kms_state_key = "kms/env/dev/kms.tfstate"

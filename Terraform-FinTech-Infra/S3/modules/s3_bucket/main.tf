@@ -14,9 +14,10 @@ resource "aws_s3_bucket" "compliance_bucket" {
   # checkov:skip=CKV_AWS_144: Cross-region replication comes later (disaster recovery)
   # checkov:skip=CKV_AWS_18: Access logging comes later (with CloudTrail)
   # checkov:skip=CKV2_AWS_62: Nothing reads bucket events yet
-  for_each = toset(var.bucket_names)
-  bucket   = each.key
-  tags     = local.bucket_tags
+  for_each      = toset(var.bucket_names)
+  bucket        = each.key
+  force_destroy = var.force_destroy # true = terraform destroy also deletes every object (and old version) inside
+  tags          = local.bucket_tags
 }
 
 ############################ Versioning ############################

@@ -13,6 +13,12 @@ variable "environment" {
   default     = "production"
 }
 
+variable "force_destroy" {
+  description = "Let terraform destroy delete the bucket even when it still holds objects (keep false for real data)"
+  type        = bool
+  default     = false
+}
+
 ########## Tags ##########
 variable "managed_by" {
   description = "Value of the ManagedBy tag"

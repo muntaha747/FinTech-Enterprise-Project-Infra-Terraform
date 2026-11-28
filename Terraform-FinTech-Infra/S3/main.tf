@@ -13,11 +13,12 @@ data "terraform_remote_state" "kms" {
 
 # One bucket per name in terraform.tfvars
 module "infrastructure_compliance_storage" {
-  source       = "./modules/s3_bucket"
-  environment  = var.environment
-  bucket_names = var.bucket_names
-  kms_key_arn  = data.terraform_remote_state.kms.outputs.key_arn
-  tags         = local.common_tags
+  source        = "./modules/s3_bucket"
+  environment   = var.environment
+  bucket_names  = var.bucket_names
+  force_destroy = var.force_destroy_buckets
+  kms_key_arn   = data.terraform_remote_state.kms.outputs.key_arn
+  tags          = local.common_tags
 }
 
 # Buckets the EKS platform tools use (Loki logs, Velero backups).
@@ -29,6 +30,7 @@ module "platform_storage" {
   bucket_names          = var.platform_bucket_names
   versioning_status     = "Disabled"
   lifecycle_rule_status = "Disabled"
+  force_destroy         = var.force_destroy_buckets
   kms_key_arn           = data.terraform_remote_state.kms.outputs.key_arn
   tags                  = local.common_tags
 }

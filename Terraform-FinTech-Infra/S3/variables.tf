@@ -39,3 +39,9 @@ variable "kms_state_key" {
   description = "Path of the KMS stack's state file"
   type        = string
 }
+
+variable "force_destroy_buckets" {
+  description = "true = terraform destroy empties and deletes the buckets even if they hold data (Dev only)"
+  type        = bool
+  default     = false
+}
