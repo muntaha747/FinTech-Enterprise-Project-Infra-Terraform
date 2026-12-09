@@ -28,3 +28,14 @@ output "oidc_provider_url" {
   description = "URL of the cluster's OIDC issuer"
   value       = aws_iam_openid_connect_provider.eks_oidc.url
 }
+
+
+output "karpenter_queue_name" {
+  description = "SQS queue for Spot interruption warnings (chart: settings.interruptionQueue)"
+  value       = module.karpenter.queue_name
+}
+
+output "karpenter_node_role_name" {
+  description = "IAM role for Karpenter nodes (EC2NodeClass: spec.role)"
+  value       = module.karpenter.node_iam_role_name
+}

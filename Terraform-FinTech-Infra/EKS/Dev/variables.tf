@@ -136,13 +136,13 @@ variable "node_max_size" {
   type        = number
 }
 
-############################ Cluster Autoscaler ############################
-variable "cluster_autoscaler_chart_version" {
-  description = "Version of the cluster-autoscaler Helm chart"
-  type        = string
-}
+# ############################ Cluster Autoscaler ############################
+# variable "cluster_autoscaler_chart_version" {
+#   description = "Version of the cluster-autoscaler Helm chart"
+#   type        = string
+# }
 
-variable "cluster_autoscaler_image_tag" {
-  description = "Cluster Autoscaler image tag; must match the Kubernetes minor version (e.g. v1.36.x for 1.36)"
-  type        = string
-}
+# variable "cluster_autoscaler_image_tag" {
+#   description = "Cluster Autoscaler image tag; must match the Kubernetes minor version (e.g. v1.36.x for 1.36)"
+#   type        = string
+# }

@@ -55,7 +55,7 @@ module "eks_cluster" {
   standby_node_count   = var.standby_node_count
   node_max_size        = var.node_max_size
 
-  # Cluster Autoscaler
-  cluster_autoscaler_chart_version = var.cluster_autoscaler_chart_version
-  cluster_autoscaler_image_tag     = var.cluster_autoscaler_image_tag
+  # # Cluster Autoscaler (replaced by Karpenter)
+  # cluster_autoscaler_chart_version = var.cluster_autoscaler_chart_version
+  # cluster_autoscaler_image_tag     = var.cluster_autoscaler_image_tag
 }

@@ -64,6 +64,8 @@ resource "aws_iam_role_policy" "velero" {
 
 ############################ Velero ############################
 resource "helm_release" "velero" {
+  count = var.install_platform_tools ? 1 : 0
+
   name       = "velero"
   repository = "https://vmware-tanzu.github.io/helm-charts"
   chart      = "velero"

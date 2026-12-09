@@ -4,6 +4,8 @@
 # Falco watches every node for suspicious activity (shell in a container, reading /etc/shadow ...).
 # Falcosidekick forwards those alerts (Slack, Loki, ...).
 resource "helm_release" "falco" {
+  count = var.install_platform_tools ? 1 : 0
+
   name       = "falco"
   repository = "https://falcosecurity.github.io/charts"
   chart      = "falco"

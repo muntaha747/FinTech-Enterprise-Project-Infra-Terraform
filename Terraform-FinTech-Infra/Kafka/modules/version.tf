@@ -1,7 +1,5 @@
-# versions.tf: the Terraform and provider versions this module needs.
-
 terraform {
-  required_version = "~> 1.17"
+  required_version = ">= 1.5.0"
 
   required_providers {
     aws = {

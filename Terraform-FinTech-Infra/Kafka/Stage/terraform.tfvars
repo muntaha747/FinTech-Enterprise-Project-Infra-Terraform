@@ -1,15 +1,4 @@
-# terraform.tfvars: the VALUES for the Stage Kafka stack.
+# terraform.tfvars: values for the Kafka (MSK) Stage stack
 
-############################ General ############################
-region       = "us-east-1"
-project_name = "FinTech-Enterprise-Project"
-stack_name   = "kafka"
-environment  = "Stage"
-
-############################ Networking lookup ############################
-state_bucket         = "fintech-remote-backed-statefiles"
-networking_state_key = "networking/env/stage/networking.tfstate"
-vpc_name             = "FinTech-App-Stage"
-
-############################ Kafka ############################
-cluster_name = "fintech-kafka-stage"
+# CIDR allowed to reach Kafka on port 9094 (App VPC, where EKS pods run)
+vpc_cidr = "10.60.0.0/16"

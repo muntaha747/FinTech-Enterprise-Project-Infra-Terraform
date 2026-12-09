@@ -61,4 +61,7 @@ module "platform_addons" {
   prometheus_disk_size = var.prometheus_disk_size
   vault_address        = local.vault_address
   enable_kyverno       = var.enable_kyverno
+
+  # Terraform installs only Argo CD + Argo Rollouts; Argo CD deploys the other platform tools from Helm charts.
+  install_platform_tools = false
 }

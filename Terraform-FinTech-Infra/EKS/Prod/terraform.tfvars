@@ -42,6 +42,6 @@ core_blue_node_count = 3
 standby_node_count   = 0
 node_max_size        = 10
 
-############################ Cluster Autoscaler ############################
-cluster_autoscaler_chart_version = "9.60.0"
-cluster_autoscaler_image_tag     = "v1.36.2" # keep in step with cluster_version (1.36 -> v1.36.x)
+# ############################ Cluster Autoscaler ############################
+# cluster_autoscaler_chart_version = "9.60.0"
+# cluster_autoscaler_image_tag     = "v1.36.2" # keep in step with cluster_version (1.36 -> v1.36.x)

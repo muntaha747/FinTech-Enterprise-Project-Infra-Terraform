@@ -8,7 +8,7 @@ moved {
 }
 
 resource "helm_release" "kyverno" {
-  count = var.enable_kyverno ? 1 : 0
+  count = var.install_platform_tools && var.enable_kyverno ? 1 : 0
 
   name       = "kyverno"
   repository = "https://kyverno.github.io/kyverno"

@@ -2,6 +2,8 @@
 
 ############################ Fluent Bit: logs from every node to Loki ############################
 resource "helm_release" "fluent_bit" {
+  count = var.install_platform_tools ? 1 : 0
+
   name       = "fluent-bit"
   repository = "https://fluent.github.io/helm-charts"
   chart      = "fluent-bit"

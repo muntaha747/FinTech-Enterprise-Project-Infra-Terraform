@@ -3,6 +3,8 @@
 ############################ Grafana Alloy: OpenTelemetry from apps -> Prometheus ############################
 # Apps send OTLP to alloy.monitoring:4317 (gRPC) or :4318 (HTTP)
 resource "helm_release" "alloy" {
+  count = var.install_platform_tools ? 1 : 0
+
   name       = "alloy"
   repository = "https://grafana.github.io/helm-charts"
   chart      = "alloy"
