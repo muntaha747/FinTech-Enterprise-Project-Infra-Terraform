@@ -1,0 +1,165 @@
+name: Fintech Infra Provisioning
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "Terraform-FinTech-Infra/**"
+      - ".github/workflows/6.apply.yaml"
+
+  push:
+    branches: [dev]
+    paths:
+      - "Terraform-FinTech-Infra/**"
+      - ".github/workflows/6.apply.yaml"
+
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to deploy"
+        type: choice
+        options: [QA, Stage, Prod]
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  TF_VERSION: "1.17.3"
+  AWS_REGION: us-east-1
+
+jobs:
+  # Runs only on pull requests: scan, never apply
+  Checkov-Scan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Checkov Scan
+        continue-on-error: true
+        run: |
+          pipx install checkov
+          checkov --soft-fail --framework terraform \
+            -d Terraform-FinTech-Infra \
+            --skip-path Terraform-FinTech-Infra/ECR
+
+  # Push to dev -> Dev. Run workflow from main -> QA / Stage / Prod
+  Infra-Setup-1:
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/dev') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    env:
+      ENV: ${{ github.event_name == 'push' && 'Dev' || github.event.inputs.environment }}
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Set KMS folder (lowercase)
+        run: echo "ENV_LOWER=$(echo "$ENV" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+      - name: Configuring AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.FinTech_Enterprise_Project_GithubActions_OIDC_Role }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Checkov Scan
+        continue-on-error: true
+        run: |
+          pipx install checkov
+          checkov --soft-fail --framework terraform \
+            -d Terraform-FinTech-Infra/IAM \
+            -d Terraform-FinTech-Infra/KMS/${{ env.ENV_LOWER }} \
+            -d Terraform-FinTech-Infra/S3 \
+            -d Terraform-FinTech-Infra/Networking/${{ env.ENV }}
+
+      - name: IAM
+        working-directory: Terraform-FinTech-Infra/IAM
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false
+          terraform validate
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -auto-approve tfplan
+
+      - name: KMS
+        working-directory: Terraform-FinTech-Infra/KMS/${{ env.ENV_LOWER }}
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false
+          terraform validate
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -auto-approve tfplan
+
+      - name: S3
+        working-directory: Terraform-FinTech-Infra/S3
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false
+          terraform validate
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -auto-approve tfplan
+
+      - name: Networking
+        working-directory: Terraform-FinTech-Infra/Networking/${{ env.ENV }}
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false
+          terraform validate
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -auto-approve tfplan
+
+  Infra-Setup-2:
+    needs: Infra-Setup-1
+    runs-on: ubuntu-latest
+    env:
+      ENV: ${{ github.event_name == 'push' && 'Dev' || github.event.inputs.environment }}
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Configuring AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.FinTech_Enterprise_Project_GithubActions_OIDC_Role }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Checkov Scan
+        continue-on-error: true
+        run: |
+          pipx install checkov
+          checkov --soft-fail --framework terraform \
+            -d Terraform-FinTech-Infra/EKS/${{ env.ENV }} \
+            -d Terraform-FinTech-Infra/Kafka/${{ env.ENV }}
+
+      - name: EKS
+        working-directory: Terraform-FinTech-Infra/EKS/${{ env.ENV }}
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false
+          terraform validate
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -auto-approve tfplan
+
+      - name: Kafka
+        working-directory: Terraform-FinTech-Infra/Kafka/${{ env.ENV }}
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false
+          terraform validate
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -auto-approve tfplan
