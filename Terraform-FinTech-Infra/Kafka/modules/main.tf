@@ -31,7 +31,7 @@ resource "aws_security_group" "FinTech_msk" {
 
 resource "aws_msk_cluster" "FinTech_msk" {
   cluster_name           = "FinTech-msk-cluster"
-  kafka_version          = "4.2.x.kraft"
+  kafka_version          = "3.9.x"
   number_of_broker_nodes = 3
 
   broker_node_group_info {
