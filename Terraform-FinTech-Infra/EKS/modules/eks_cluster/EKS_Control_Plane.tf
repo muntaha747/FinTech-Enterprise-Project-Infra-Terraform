@@ -33,7 +33,6 @@ resource "aws_eks_cluster" "eks_control_plane" {
   # Control plane network cards go into the private subnets
   vpc_config {
     subnet_ids              = var.private_subnet_ids
-    security_group_ids      = [var.cluster_security_group_id]
     endpoint_private_access = var.endpoint_private_access
     endpoint_public_access  = var.endpoint_public_access
   }

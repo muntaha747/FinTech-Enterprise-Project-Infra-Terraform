@@ -10,7 +10,7 @@ environment  = "Dev"
 # Must match Networking/Dev: its backend.tf (bucket + key) and the App VPC name in its terraform.tfvars
 state_bucket         = "fintech-remote-backed-statefiles"
 networking_state_key = "networking/env/dev/networking.tfstate"
-vpc_name             = "FinTech-App-Dev"
+vpc_name             = "Dev-Apps-VPC"
 
 ############################ Control plane ############################
 cluster_name            = "FinTech-Cluster-Dev"

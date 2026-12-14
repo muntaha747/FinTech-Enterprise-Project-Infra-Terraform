@@ -10,7 +10,7 @@ environment  = "Stage"
 # Must match Networking/Stage: its backend.tf (bucket + key) and the App VPC name in its terraform.tfvars
 state_bucket         = "fintech-remote-backed-statefiles"
 networking_state_key = "networking/env/stage/networking.tfstate"
-vpc_name             = "FinTech-App-Stage"
+vpc_name             = "Stage-Apps-VPC"
 
 ############################ Control plane ############################
 cluster_name            = "FinTech-Cluster-Stage"

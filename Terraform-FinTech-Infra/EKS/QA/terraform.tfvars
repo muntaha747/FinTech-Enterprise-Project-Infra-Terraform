@@ -10,7 +10,7 @@ environment  = "QA"
 # Must match Networking/QA: its backend.tf (bucket + key) and the App VPC name in its terraform.tfvars
 state_bucket         = "fintech-remote-backed-statefiles"
 networking_state_key = "networking/env/qa/networking.tfstate"
-vpc_name             = "FinTech-App-QA"
+vpc_name             = "QA-Apps-VPC"
 
 ############################ Control plane ############################
 cluster_name            = "FinTech-Cluster-QA"

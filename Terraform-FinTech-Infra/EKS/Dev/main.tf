@@ -35,7 +35,6 @@ module "eks_cluster" {
   cluster_name              = var.cluster_name
   cluster_version           = var.cluster_version
   private_subnet_ids        = local.private_subnet_ids
-  cluster_security_group_id = local.cluster_sg_id
   endpoint_private_access   = var.endpoint_private_access
   endpoint_public_access    = var.endpoint_public_access
   cluster_admin_arns        = var.cluster_admin_arns

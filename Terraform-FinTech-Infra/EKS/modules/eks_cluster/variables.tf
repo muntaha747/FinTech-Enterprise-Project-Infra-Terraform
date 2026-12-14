@@ -35,11 +35,6 @@ variable "private_subnet_ids" {
   type        = list(string)
 }
 
-variable "cluster_security_group_id" {
-  description = "Security group (from the Networking stack) attached to the control plane"
-  type        = string
-}
-
 variable "endpoint_private_access" {
   description = "Allow access to the EKS API from inside the VPC"
   type        = bool
