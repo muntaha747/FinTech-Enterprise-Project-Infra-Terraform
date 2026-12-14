@@ -5,6 +5,7 @@ module "karpenter" {
 
   # Must match where Argo CD installs the chart (folder name = namespace)
   namespace                       = "platform-tools"
+  enable_inline_policy            = true
   create_pod_identity_association = true
 
   # Role for the nodes Karpenter launches, plus SSM so you can log in

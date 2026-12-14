@@ -62,3 +62,13 @@ resource "aws_route" "private_to_tgw" {
   transit_gateway_id     = aws_ec2_transit_gateway.this.id
   depends_on             = [aws_ec2_transit_gateway_vpc_attachment.this]
 }
+
+resource "aws_route" "public_to_tgw" {
+  for_each = local.public_rt_vpcs
+
+  route_table_id         = aws_route_table.public_rt[each.key].id
+  destination_cidr_block = "10.0.0.0/8"
+  transit_gateway_id     = aws_ec2_transit_gateway.this.id
+
+  depends_on = [aws_ec2_transit_gateway_vpc_attachment.this]
+}
