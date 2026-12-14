@@ -5,7 +5,6 @@ module "karpenter" {
 
   # Must match where Argo CD installs the chart (folder name = namespace)
   namespace = "platform-tools"
-  enable_pod_identity             = true
   create_pod_identity_association = true
 
   # Role for the nodes Karpenter launches, plus SSM so you can log in
@@ -20,7 +19,7 @@ module "karpenter" {
 resource "aws_ec2_tag" "karpenter_subnets" {
     for_each = toset(var.private_subnet_ids)
     resource_id = each.value
-    key = "karpenter.sh/dsicovery"
+    key = "karpenter.sh/discovery"
     value = aws_eks_cluster.eks_control_plane.name
 }
 
