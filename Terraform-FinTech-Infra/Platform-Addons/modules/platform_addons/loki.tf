@@ -53,6 +53,8 @@ resource "aws_iam_role_policy" "loki" {
 
 ############################ Loki ############################
 resource "helm_release" "loki" {
+  count = var.install_platform_tools ? 1 : 0
+
   name       = "loki"
   repository = "https://grafana.github.io/helm-charts"
   chart      = "loki"

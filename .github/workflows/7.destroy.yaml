@@ -1,0 +1,101 @@
+name: Fintech Infra Destroy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to destroy"
+        type: choice
+        options: [Dev, QA, Stage, Prod]
+        required: true
+      confirm:
+        description: 'Type "destroy" to confirm'
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  TF_VERSION: "1.17.3"
+  AWS_REGION: us-east-1
+
+jobs:
+  Infra-Destroy-1:
+    if: github.event.inputs.confirm == 'destroy'
+    runs-on: ubuntu-latest
+    env:
+      ENV: ${{ github.event.inputs.environment }}
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Configuring AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.FinTech_Enterprise_Project_GithubActions_OIDC_Role }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Kafka
+        working-directory: Terraform-FinTech-Infra/Kafka/${{ env.ENV }}
+        run: |
+          terraform init -input=false
+          terraform destroy -input=false -auto-approve
+
+      - name: EKS
+        working-directory: Terraform-FinTech-Infra/EKS/${{ env.ENV }}
+        run: |
+          terraform init -input=false
+          terraform destroy -input=false -auto-approve
+
+  Infra-Destroy-2:
+    needs: Infra-Destroy-1
+    runs-on: ubuntu-latest
+    env:
+      ENV: ${{ github.event.inputs.environment }}
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Set KMS folder (lowercase)
+        run: echo "ENV_LOWER=$(echo "$ENV" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
+      - name: Configuring AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.FinTech_Enterprise_Project_GithubActions_OIDC_Role }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: Networking
+        working-directory: Terraform-FinTech-Infra/Networking/${{ env.ENV }}
+        run: |
+          terraform init -input=false
+          terraform destroy -input=false -auto-approve
+
+      - name: S3
+        working-directory: Terraform-FinTech-Infra/S3
+        run: |
+          terraform init -input=false
+          terraform destroy -input=false -auto-approve
+
+      - name: KMS
+        working-directory: Terraform-FinTech-Infra/KMS/${{ env.ENV_LOWER }}
+        run: |
+          terraform init -input=false
+          terraform destroy -input=false -auto-approve
+
+      - name: IAM
+        working-directory: Terraform-FinTech-Infra/IAM
+        run: |
+          terraform init -input=false
+          terraform destroy -input=false -auto-approve

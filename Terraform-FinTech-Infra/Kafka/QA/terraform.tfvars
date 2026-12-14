@@ -1,15 +1,10 @@
-# terraform.tfvars: the VALUES for the QA Kafka stack.
+# terraform.tfvars: values for the Kafka (MSK) QA stack
 
-############################ General ############################
-region       = "us-east-1"
-project_name = "FinTech-Enterprise-Project"
-stack_name   = "kafka"
-environment  = "QA"
+# Kafka TLS (9094) from the App VPC, where EKS pods run
+msk_ingress = {
+  kafka_tls = { from_port = 9094, to_port = 9094, protocol = "tcp", cidr_blocks = ["10.100.0.0/16"] }
+}
 
-############################ Networking lookup ############################
-state_bucket         = "fintech-remote-backed-statefiles"
-networking_state_key = "networking/env/qa/networking.tfstate"
-vpc_name             = "FinTech-App-QA"
-
-############################ Kafka ############################
-cluster_name = "fintech-kafka-qa"
+msk_egress = {
+  all = { from_port = 0, to_port = 0, protocol = "-1", cidr_blocks = ["0.0.0.0/0"] }
+}

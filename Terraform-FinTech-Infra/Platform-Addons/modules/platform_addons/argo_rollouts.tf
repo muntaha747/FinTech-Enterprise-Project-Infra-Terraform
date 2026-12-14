@@ -1,4 +1,5 @@
 # argo_rollouts.tf: Argo Rollouts does canary and blue-green releases.
+# Always installed by Terraform (with Argo CD); the other platform tools come from Argo CD.
 
 resource "helm_release" "argo_rollouts" {
   name       = "argo-rollouts"

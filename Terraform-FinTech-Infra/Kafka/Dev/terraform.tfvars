@@ -1,15 +1,11 @@
-# terraform.tfvars: the VALUES for the Dev Kafka stack.
+# terraform.tfvars: values for the Kafka (MSK) Dev stack
 
-############################ General ############################
-region       = "us-east-1"
-project_name = "FinTech-Enterprise-Project"
-stack_name   = "kafka"
-environment  = "Dev"
-
-############################ Networking lookup ############################
-state_bucket         = "fintech-remote-backed-statefiles"
-networking_state_key = "networking/env/dev/networking.tfstate"
-vpc_name             = "FinTech-App-Dev"
-
-############################ Kafka ############################
-cluster_name = "fintech-kafka-dev"
+# CIDR allowed to reach Kafka on port 9094 (App VPC, where EKS pods run)
+msk_ingress = { kafka_tls = { from_port = 9094, to_port = 9094, protocol = "tcp", cidr_blocks = ["10.140.0.0/16"] } }
+msk_egress = {
+  all = { from_port = 0, to_port = 0, protocol = "-1", cidr_blocks = ["0.0.0.0/0"] }
+}
+# Not used by main.tf (VPC and subnets come from local.networking).
+# Set only so plan does not ask for them.
+vpc_id          = "not-used"
+private_subnets = []

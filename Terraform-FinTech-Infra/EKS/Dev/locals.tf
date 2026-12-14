@@ -10,7 +10,7 @@ locals {
   # Networking outputs are maps: VPC name => value. Pick the VPC this cluster lives in.
   networking         = data.terraform_remote_state.networking.outputs
   private_subnet_ids = local.networking.private_subnet_ids[var.vpc_name]
-  cluster_sg_id      = local.networking.private_security_group_ids[var.vpc_name]
+
 
   # IAM outputs: the three team roles, and how much each may do on this cluster
   iam = data.terraform_remote_state.iam.outputs

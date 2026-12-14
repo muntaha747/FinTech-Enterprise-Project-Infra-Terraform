@@ -35,11 +35,6 @@ variable "private_subnet_ids" {
   type        = list(string)
 }
 
-variable "cluster_security_group_id" {
-  description = "Security group (from the Networking stack) attached to the control plane"
-  type        = string
-}
-
 variable "endpoint_private_access" {
   description = "Allow access to the EKS API from inside the VPC"
   type        = bool
@@ -187,13 +182,13 @@ variable "ml_taint_value" {
   default     = "ml-inference"
 }
 
-############################ Cluster Autoscaler ############################
-variable "cluster_autoscaler_chart_version" {
-  description = "Version of the cluster-autoscaler Helm chart"
-  type        = string
-}
+# ############################ Cluster Autoscaler ############################
+# variable "cluster_autoscaler_chart_version" {
+#   description = "Version of the cluster-autoscaler Helm chart"
+#   type        = string
+# }
 
-variable "cluster_autoscaler_image_tag" {
-  description = "Cluster Autoscaler image tag; must match the Kubernetes minor version (e.g. v1.36.x for 1.36)"
-  type        = string
-}
+# variable "cluster_autoscaler_image_tag" {
+#   description = "Cluster Autoscaler image tag; must match the Kubernetes minor version (e.g. v1.36.x for 1.36)"
+#   type        = string
+# }

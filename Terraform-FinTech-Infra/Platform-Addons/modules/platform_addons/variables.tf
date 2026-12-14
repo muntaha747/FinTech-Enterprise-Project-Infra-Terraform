@@ -102,3 +102,9 @@ variable "enable_kyverno" {
   type        = bool
   default     = false
 }
+
+variable "install_platform_tools" {
+  description = "Install the other platform tools (everything except Argo CD and Argo Rollouts) with Terraform. Default false: Argo CD deploys them from the FinTech-Platform-Tools-Helm repo."
+  type        = bool
+  default     = false
+}

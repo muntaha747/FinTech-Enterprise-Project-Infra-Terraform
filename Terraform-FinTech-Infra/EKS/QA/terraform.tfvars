@@ -10,7 +10,7 @@ environment  = "QA"
 # Must match Networking/QA: its backend.tf (bucket + key) and the App VPC name in its terraform.tfvars
 state_bucket         = "fintech-remote-backed-statefiles"
 networking_state_key = "networking/env/qa/networking.tfstate"
-vpc_name             = "FinTech-App-QA"
+vpc_name             = "QA-Apps-VPC"
 
 ############################ Control plane ############################
 cluster_name            = "FinTech-Cluster-QA"
@@ -42,6 +42,6 @@ core_blue_node_count = 4
 standby_node_count   = 0
 node_max_size        = 10
 
-############################ Cluster Autoscaler ############################
-cluster_autoscaler_chart_version = "9.60.0"
-cluster_autoscaler_image_tag     = "v1.36.2" # keep in step with cluster_version (1.36 -> v1.36.x)
+# ############################ Cluster Autoscaler ############################
+# cluster_autoscaler_chart_version = "9.60.0"
+# cluster_autoscaler_image_tag     = "v1.36.2" # keep in step with cluster_version (1.36 -> v1.36.x)
