@@ -32,13 +32,13 @@ module "eks_cluster" {
   tags        = local.common_tags
 
   # Control plane
-  cluster_name              = var.cluster_name
-  cluster_version           = var.cluster_version
-  private_subnet_ids        = local.private_subnet_ids
-  endpoint_private_access   = var.endpoint_private_access
-  endpoint_public_access    = var.endpoint_public_access
-  cluster_admin_arns        = var.cluster_admin_arns
-  devops_user_name          = var.devops_user_name
+  cluster_name            = var.cluster_name
+  cluster_version         = var.cluster_version
+  private_subnet_ids      = local.private_subnet_ids
+  endpoint_private_access = var.endpoint_private_access
+  endpoint_public_access  = var.endpoint_public_access
+  cluster_admin_arns      = var.cluster_admin_arns
+  devops_user_name        = var.devops_user_name
 
   # Team access (roles from the IAM stack)
   team_roles = local.team_roles

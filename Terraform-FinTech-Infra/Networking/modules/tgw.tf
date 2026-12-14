@@ -56,9 +56,9 @@ resource "aws_ec2_transit_gateway_route" "default_to_security" {
 
 
 resource "aws_route" "private_to_tgw" {
-  for_each = local.private_rt_vpcs
+  for_each               = local.private_rt_vpcs
   route_table_id         = aws_route_table.private_rt[each.key].id
   destination_cidr_block = var.vpcs[each.value.vpc_name].internet_via_tgw ? "0.0.0.0/0" : "10.0.0.0/8"
   transit_gateway_id     = aws_ec2_transit_gateway.this.id
-  depends_on = [aws_ec2_transit_gateway_vpc_attachment.this]
+  depends_on             = [aws_ec2_transit_gateway_vpc_attachment.this]
 }

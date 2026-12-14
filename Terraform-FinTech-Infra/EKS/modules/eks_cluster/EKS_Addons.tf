@@ -81,5 +81,5 @@ resource "aws_eks_addon" "ebs_csi" {
 
 resource "aws_eks_addon" "pod_identity_agent" {
   cluster_name = aws_eks_cluster.eks_control_plane.name
-  addon_name = "eks-pod-identity-agent"
+  addon_name   = "eks-pod-identity-agent"
 }

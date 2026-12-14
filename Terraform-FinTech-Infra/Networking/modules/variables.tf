@@ -7,10 +7,10 @@ variable "vpcs" {
     tags                 = optional(map(string), {})
     private_subnets      = map(string)
     public_subnets       = optional(map(string), {})
-    enable_nat_gateway  = optional(bool, false)
-    interface_endpoints = optional(list(string), [])
-    is_security_vpc = optional(bool, false)
-    internet_via_tgw = optional(bool, false)
+    enable_nat_gateway   = optional(bool, false)
+    interface_endpoints  = optional(list(string), [])
+    is_security_vpc      = optional(bool, false)
+    internet_via_tgw     = optional(bool, false)
   }))
 }
 

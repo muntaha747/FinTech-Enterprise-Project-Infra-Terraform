@@ -7,7 +7,7 @@ locals {
   oidc_issuer_host = replace(aws_eks_cluster.eks_control_plane.identity[0].oidc[0].issuer, "https://", "")
   account_id       = data.aws_caller_identity.current_aws_user.account_id
 
-#   cluster_autoscaler_service_account = "cluster-autoscaler"
+  #   cluster_autoscaler_service_account = "cluster-autoscaler"
 }
 
 # ############################ 1. IAM policy ############################

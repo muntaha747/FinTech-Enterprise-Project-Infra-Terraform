@@ -13,9 +13,9 @@ resource "aws_route" "public_internet" {
 }
 
 resource "aws_route_table_association" "public_subnet_rt_association" {
-    for_each = local.public_subnets
-    subnet_id = aws_subnet.public_subnet[each.key].id
-    route_table_id = aws_route_table.public_rt[each.value.vpc_name].id
+  for_each       = local.public_subnets
+  subnet_id      = aws_subnet.public_subnet[each.key].id
+  route_table_id = aws_route_table.public_rt[each.value.vpc_name].id
 }
 
 ################################ Private Route Table #####################################
@@ -32,8 +32,8 @@ resource "aws_route_table_association" "private_subnet_rt_association" {
 }
 
 resource "aws_route" "private_nat" {
-    for_each = local.nat_vpc
-    route_table_id = aws_route_table.private_rt[each.key].id
-    destination_cidr_block = "0.0.0.0/0"
-    nat_gateway_id         = aws_nat_gateway.fintech_nat_gateway["${each.key}"].id
+  for_each               = local.nat_vpc
+  route_table_id         = aws_route_table.private_rt[each.key].id
+  destination_cidr_block = "0.0.0.0/0"
+  nat_gateway_id         = aws_nat_gateway.fintech_nat_gateway["${each.key}"].id
 }
