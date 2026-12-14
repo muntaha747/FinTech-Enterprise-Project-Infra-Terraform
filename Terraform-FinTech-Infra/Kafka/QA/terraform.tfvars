@@ -2,7 +2,7 @@
 
 # Kafka TLS (9094) from the App VPC, where EKS pods run
 msk_ingress = {
-  kafka_tls = { from_port = 9094, to_port = 9094, protocol = "tcp", cidr_blocks = ["10.100.0.0/16"] }
+  kafka_tls = { from_port = 9094, to_port = 9094, protocol = "tcp", cidr_blocks = ["10.190.0.0/16"] }
 }
 
 msk_egress = {
