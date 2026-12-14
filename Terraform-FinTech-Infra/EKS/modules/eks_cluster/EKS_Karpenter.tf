@@ -1,6 +1,6 @@
 module "karpenter" {
   source  = "terraform-aws-modules/eks/aws//modules/karpenter"
-  version = "~> 20.0"
+  version = "~> 21.0"
   cluster_name = aws_eks_cluster.eks_control_plane.name
 
   # Must match where Argo CD installs the chart (folder name = namespace)
