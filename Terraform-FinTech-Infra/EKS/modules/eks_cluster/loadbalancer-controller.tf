@@ -7,7 +7,7 @@ module "aws_lb_controller_pod_identity" {
   associations = {
     this = {
       cluster_name    = aws_eks_cluster.eks_control_plane.name
-      namespace       = "kube-system"
+      namespace       = "platform-tools"
       service_account = "aws-load-balancer-controller"
     }
   }
