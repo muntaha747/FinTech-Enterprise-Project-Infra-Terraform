@@ -1,4 +1,4 @@
-name: Fintech Infra Provisioning ###
+name: Fintech Infra Provisioning ######
 
 on:
   pull_request:
