@@ -15,5 +15,6 @@ variable "vpcs" {
     interface_endpoints  = optional(list(string), [])
     is_security_vpc      = optional(bool, false)
     internet_via_tgw     = optional(bool, false)
+    private_subnet_tags  = optional(map(string), {})
   }))
 }

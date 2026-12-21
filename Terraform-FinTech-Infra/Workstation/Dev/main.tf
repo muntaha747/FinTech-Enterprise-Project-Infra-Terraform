@@ -1,10 +1,10 @@
 data "aws_vpc" "ops" {
-  tags = { Name = "${var.env}-Ops-VPC" }
+    tags = { Name = "${var.env}-Ops-VPC"}
 }
 
 data "aws_subnet" "ops_private" {
-  vpc_id     = data.aws_vpc.ops.id
-  cidr_block = var.subnet_cidr
+    vpc_id = data.aws_vpc.ops.id
+    cidr_block = var.subnet_cidr
 }
 
 data "aws_ssm_parameter" "al2023_ami" {
@@ -17,27 +17,27 @@ resource "aws_security_group" "workstation" {
   description = "Ops workstation: no inbound, outbound HTTPS/HTTP/DNS only"
   vpc_id      = data.aws_vpc.ops.id
   egress {
-    description = "HTTPS to AWS APIs, tool downloads (via Security VPC NAT) and dashboards"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+        description = "HTTPS to AWS APIs, tool downloads (via Security VPC NAT) and dashboards"
+        from_port   = 443
+        to_port     = 443
+        protocol    = "tcp"
+        cidr_blocks = ["0.0.0.0/0"]
+    }
 
   egress {
-    description = "HTTP to internal dashboards in the Apps VPC"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = [var.apps_vpc_cidr]
-  }
+        description = "HTTP to internal dashboards in the Apps VPC"
+        from_port   = 80
+        to_port     = 80
+        protocol    = "tcp"
+        cidr_blocks = [var.apps_vpc_cidr]
+    }
   egress {
-    description = "DNS"
-    from_port   = 53
-    to_port     = 53
-    protocol    = "udp"
-    cidr_blocks = [data.aws_vpc.ops.cidr_block]
-  }
+        description = "DNS"
+        from_port   = 53
+        to_port     = 53
+        protocol    = "udp"
+        cidr_blocks = [data.aws_vpc.ops.cidr_block]
+    }
   tags = { Name = "${var.env}-ops-workstation-sg" }
 }
 
@@ -50,6 +50,7 @@ resource "aws_instance" "workstation" {
   associate_public_ip_address = false
 
   metadata_options {
+   
     http_tokens = "required" # IMDSv2 only
   }
 

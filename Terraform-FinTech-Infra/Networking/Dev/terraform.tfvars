@@ -17,10 +17,14 @@ vpcs = {
     tags = { Environment = "Dev" }
   }
 
+
   "Dev-Apps-VPC" = {
     cidr_block         = "10.140.0.0/16"
     enable_nat_gateway = false
     internet_via_tgw   = true
+    private_subnet_tags = {
+      "kubernetes.io/role/internal-elb" = "1"
+    }
     interface_endpoints = [
       "ecr.api", "ecr.dkr", "secretsmanager", "kms", "sts",
       "ssm", "ssmmessages", "ec2messages"
@@ -35,6 +39,8 @@ vpcs = {
     }
     tags = { Environment = "Dev" }
   }
+
+
 
   "Dev-Data-VPC" = {
     cidr_block          = "10.150.0.0/16"
@@ -51,6 +57,8 @@ vpcs = {
     tags = { Environment = "Dev" }
   }
 
+
+
   "Dev-Ops-VPC" = {
     cidr_block         = "10.160.0.0/16"
     enable_nat_gateway = false
@@ -66,6 +74,8 @@ vpcs = {
     }
     tags = { Environment = "Dev" }
   }
+
+
 
   "Dev-Security-VPC" = {
     cidr_block          = "10.170.0.0/16"

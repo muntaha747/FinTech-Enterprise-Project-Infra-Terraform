@@ -164,13 +164,13 @@ jobs:
           terraform plan -input=false -no-color -out=tfplan
           terraform apply -input=false -auto-approve tfplan
 
-      - name: Workstation Provisioning
-        if: env.ENV == 'Dev'
-        working-directory: Terraform-FinTech-Infra/Workstation/${{ env.ENV}}
-        run: |
-          terraform fmt -check -recursive
-          terraform init -input=false
-          terraform validate
-          terraform plan -input=false -no-color -out=tfplan
-          terraform apply -input=false -auto-approve tfplan
+      # - name: Workstation Provisioning
+      #   if: env.ENV == 'Dev'
+      #   working-directory: Terraform-FinTech-Infra/Workstation/${{ env.ENV}}
+      #   run: |
+      #     terraform fmt -check -recursive
+      #     terraform init -input=false
+      #     terraform validate
+      #     terraform plan -input=false -no-color -out=tfplan
+      #     terraform apply -input=false -auto-approve tfplan
           

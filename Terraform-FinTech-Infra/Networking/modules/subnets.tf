@@ -13,4 +13,5 @@ resource "aws_subnet" "private_subnet" {
   cidr_block              = each.value.cidr
   availability_zone       = each.value.az
   map_public_ip_on_launch = each.value.map_public_ip_on_launch
+  tags                    = var.vpcs[each.value.vpc_name].private_subnet_tags
 }
