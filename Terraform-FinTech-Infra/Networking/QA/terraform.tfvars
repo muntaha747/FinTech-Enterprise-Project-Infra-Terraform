@@ -21,6 +21,9 @@ vpcs = {
     cidr_block         = "10.190.0.0/16"
     enable_nat_gateway = false
     internet_via_tgw   = true
+    private_subnet_tags = {
+      "kubernetes.io/role/internal-elb" = "1"
+    }
     interface_endpoints = [
       "ecr.api", "ecr.dkr", "secretsmanager", "kms", "sts",
       "ssm", "ssmmessages", "ec2messages"
