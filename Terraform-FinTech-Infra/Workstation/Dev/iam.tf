@@ -1,6 +1,6 @@
 resource "aws_ima_role" "workstation" {
-    name = "${var.env}-Ops-Vpc-Workstation-Role"
-    assume_role_policy = jsonencode({
+  name = "${var.env}-Ops-Vpc-Workstation-Role"
+  assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
       Effect    = "Allow"
