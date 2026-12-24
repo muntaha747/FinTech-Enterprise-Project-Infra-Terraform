@@ -48,6 +48,7 @@ resource "aws_instance" "workstation" {
   vpc_security_group_ids      = [aws_security_group.workstation.id]
   iam_instance_profile        = aws_iam_instance_profile.workstation.name
   associate_public_ip_address = false
+  user_data                   = file("${path.module}/install.sh")
 
   metadata_options {
    

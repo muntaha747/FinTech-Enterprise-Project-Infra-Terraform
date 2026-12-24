@@ -41,6 +41,13 @@ jobs:
         with:
           terraform_version: ${{ env.TF_VERSION }}
 
+      - name: RDS(mysql)
+        continue-on-error: true
+        working-directory: Terraform-FinTech-Infra/RDS/${{ env.ENV }}
+        run: |
+          terraform init -input=false
+          terraform destroy -input=false -auto-approve
+
       - name: Kafka
         continue-on-error: true
         working-directory: Terraform-FinTech-Infra/Kafka/${{ env.ENV }}
