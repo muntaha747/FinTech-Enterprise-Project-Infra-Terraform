@@ -1,4 +1,4 @@
-name: Fintech Infra Provisioning ######## FinTech Provisioning Infra.###############
+name: Fintech Infra Provisioning ############## FinTech Infra Provisioning.####################
 
 on:
   pull_request:
@@ -18,7 +18,7 @@ on:
       environment:
         description: "Environment to deploy"
         type: choice
-        options: [QA, Stage, Prod]
+        options: [Dev, QA, Stage, Prod]
         required: true
 
 permissions:
@@ -163,6 +163,16 @@ jobs:
           terraform validate
           terraform plan -input=false -no-color -out=tfplan
           terraform apply -input=false -auto-approve tfplan
+
+      - name: RDS
+        working-directory: Terraform-FinTech-Infra/RDS/${{ env.ENV }}
+        run: |
+          terraform fmt -check -recursive
+          terraform init -input=false
+          terraform validate
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -auto-approve tfplan
+          
 
       # - name: Workstation Provisioning
       #   if: env.ENV == 'Dev'
